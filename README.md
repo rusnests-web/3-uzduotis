@@ -20,10 +20,6 @@
 
 * **v3.0:** Sudaro v1.5 release failai ir pridetas naujas Inno Setup *setup.iss* failas su administratoriaus teisiu reikalavimu ir reikalingomis nuorodomis.
 
-### Pastaba del v3.0
-
-McAfee antivirusine programa karantinuoja sugeneruota instaliavimo faila *setup.exe*, kai bandoma ji paleisti, todel nepavyko patikrinti, ar programa isiraso, veikia ir pasisalina.
-
 ## Naudojimosi instrukcija
 
 Programa veikia naudotojui pateikiant trumpus atsakymus i pateiktas uzklausas, t.y. tam tikrais atvejais tai gali buti ivedama raide "t" ("taip") arba "n" ("ne"), norimo skaityti failo pavadinimas, studento vardas ir pavarde arba skaicius, atitinkantis norimo pasirinkimo kategorija.
@@ -322,3 +318,15 @@ cmake -S . -B build -DBUILD_TESTING=ON
 cmake --build build --config Release --target studentas_testai
 ctest --test-dir build -C Release --output-on-failure
 ```
+
+## v3.0 – Diegimas
+
+1. Atsisiuskite *setup.exe* is GitHub v3.0 release;
+2. Paleiskite diegimo faila ir patvirtinkite administratoriaus teisiu uzklausa;
+3. Programa irasoma i `C:\Program Files\VU\Rusne-Staisiunaite`;
+4. Programa galima paleisti per darbalaukio nuoroda arba is Start meniu:
+   `VU Rusne-Staisiunaite -> 3-uzduotis`;
+5. Noredami pasalinti programa, naudokite Start meniu nuoroda
+   `Pasalinti 3-uzduotis` arba Windows skilties Installed apps pasalinimo funkcija.
+
+Diegimas, programos paleidimas ir nuorodos patikrinti.
