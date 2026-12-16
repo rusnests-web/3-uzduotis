@@ -329,4 +329,4 @@ ctest --test-dir build -C Release --output-on-failure
 5. Noredami pasalinti programa, naudokite Start meniu nuoroda
    `Pasalinti 3-uzduotis` arba Windows skilties Installed apps pasalinimo funkcija.
 
-Diegimas, programos paleidimas ir nuorodos patikrinti.
+Diegimas, programos paleidimas ir nuorodos patikrinti ir veikia.
