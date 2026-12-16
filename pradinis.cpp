@@ -9,6 +9,7 @@
 #include <list>
 #include <sstream>
 #include <stdexcept>
+#include <limits>
 
 studentas sukurti_studenta(
     const std::string& vardas,
@@ -319,4 +320,7 @@ int main()
             printas(std::cout, &B, pasirinkimas, rodytiAdresa);
         }
     }
+    std::cout << "\nPaspauskite Enter, kad uzdarytumete programa";
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    std::cin.get();
 }
