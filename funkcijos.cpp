@@ -1,9 +1,9 @@
 #include "studentas.h"
 #include "funkcijos.h"
+#include "teksto_analize.h"
 
 #include <algorithm>
 #include <chrono>
-#include <cmath>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
@@ -17,6 +17,51 @@
 using std::string;
 using std::vector;
 using std::list;
+
+void paleisti_teksto_analize()
+{
+    std::string teksto_failo_pavadinimas;
+    std::ifstream ivedimas;
+
+    while (!ivedimas.is_open()) {
+        std::cout << "Iveskite teksto failo pavadinima: ";
+        if (!std::getline(std::cin >> std::ws, teksto_failo_pavadinimas)) {
+            throw std::runtime_error("Klaida: nepavyko nuskaityti teksto failo pavadinimo");
+        }
+
+        ivedimas.clear();
+        ivedimas.open(teksto_failo_pavadinimas.c_str());
+        if (!ivedimas.is_open()) {
+            std::cout << "Klaida: nepavyko atidaryti failo '"
+                      << teksto_failo_pavadinimas << "'. Bandykite dar karta.\n";
+        }
+    }
+
+    const Rezultatai rezultatai = teksto_analize(ivedimas);
+
+    std::ofstream pasikartojantys(
+        "pasikartojantys_zodziai.txt", std::ios::out | std::ios::trunc);
+    std::ofstream eilutes(
+        "zodziu_eilutes.txt", std::ios::out | std::ios::trunc);
+    std::ofstream adresai(
+        "rasti_url.txt", std::ios::out | std::ios::trunc);
+
+    if (!pasikartojantys || !eilutes || !adresai) {
+        throw std::runtime_error("Klaida: nepavyko sukurti rezultatu failu");
+    }
+
+    pasikartojantys_zodziai(pasikartojantys, rezultatai);
+    zodziu_eilutes(eilutes, rezultatai);
+    url_isvedimas(adresai, rezultatai);
+
+    pasikartojantys.close();
+    eilutes.close();
+    adresai.close();
+
+    if (!pasikartojantys || !eilutes || !adresai) {
+        throw std::runtime_error("Klaida: nepavyko irasyti visu rezultatu");
+    }
+}
 
 void printas(std::ostream& out, const zmogus* s, int pasirinkimas, bool rodytiAdresa)
 {

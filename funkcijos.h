@@ -9,6 +9,7 @@
 void printas(std::ostream& out, const zmogus* s, int pasirinkimas, bool rodytiAdresa);
 void failo_skaitymas(std::vector<studentas>& grupe, std::string& failo_pavadinimas);
 void failo_skaitymas(std::list<studentas>& grupe, std::string& failo_pavadinimas);
+void paleisti_teksto_analize();
 void failu_generavimas(const std::string& failo_pavadinimas, size_t studentu_skaicius, size_t nd_kiekis);
 void spartos_analize();
 void strategiju_analize();
