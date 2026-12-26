@@ -84,6 +84,29 @@ int main()
         }
         if (atsakymas2 == "t")
         {
+            int failo_tipas = 0;
+            std::cout << "Pasirinkite failo tipa:\n";
+            std::cout << "1. Studentu duomenu failas (iveskite 1); \n";
+            std::cout << "2. Pasirinkto teksto failas (iveskite 2): ";
+            while (!(std::cin >> failo_tipas) ||
+                   (failo_tipas != 1 && failo_tipas != 2))
+            {
+                std::cout << "Klaida: neteisinga ivestis, iveskite 1 arba 2: ";
+                std::cin.clear();
+                std::cin.ignore(10000, '\n');
+            }
+
+            if (failo_tipas == 2) {
+                try {
+                    paleisti_teksto_analize();
+                }
+                catch (const std::exception& e) {
+                    std::cerr << e.what() << '\n';
+                    return 1;
+                }
+                return 0;
+            }
+
             rodytiAdresa = false;
             try
             {
