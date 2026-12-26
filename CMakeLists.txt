@@ -2,12 +2,17 @@ cmake_minimum_required(VERSION 3.14)
 
 project(studentu_programa LANGUAGES CXX)
 
+find_package(ICU REQUIRED COMPONENTS uc i18n)
+
 add_executable(studentu_programa
     pradinis.cpp
     funkcijos.cpp
     mediana.cpp
     studentas.cpp
+    teksto_analize.cpp
 )
+
+target_link_libraries(studentu_programa PRIVATE ICU::uc ICU::i18n)
 
 set_target_properties(studentu_programa PROPERTIES
     CXX_STANDARD 11
