@@ -1,5 +1,5 @@
-#ifndef TEKSTO_ANALIZE.H
-#define TEKSTO_ANALIZE.H
+#ifndef TEKSTO_ANALIZE_H
+#define TEKSTO_ANALIZE_H
 
 #include <cstddef>
 #include <iosfwd>
