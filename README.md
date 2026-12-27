@@ -20,6 +20,8 @@
 
 * **v3.0:** Sudaro v1.5 release failai ir pridetas naujas Inno Setup *setup.iss* failas su administratoriaus teisiu reikalavimu ir reikalingomis nuorodomis.
 
+* **exam:** Sudaro ankstesnio release failai (papildyti *README.md*, *pradinis.cpp*, *funkcijos.cpp*, *funkcijos.h*, *.gitignore*, *CMakeLists.txt* failai) ir pridetas naujas antrastinis failas *teksto_analize.h*, failas *teksto_analize.cpp* su teksto analizei reikalingomis funkcijomis ir pavyzdinis tekstinis failas *tekstas.txt*.
+
 ## Naudojimosi instrukcija
 
 Programa veikia naudotojui pateikiant trumpus atsakymus i pateiktas uzklausas, t.y. tam tikrais atvejais tai gali buti ivedama raide "t" ("taip") arba "n" ("ne"), norimo skaityti failo pavadinimas, studento vardas ir pavarde arba skaicius, atitinkantis norimo pasirinkimo kategorija.
@@ -330,3 +332,38 @@ ctest --test-dir build -C Release --output-on-failure
    `Pasalinti 3-uzduotis` arba Windows skilties Installed apps pasalinimo funkcija.
 
 Diegimas, programos paleidimas ir nuorodos patikrinti ir veikia.
+
+## Papildoma uzduotis – teksto analize
+
+Programa gali analizuoti pasirinkta teksto faila:
+- suskaiciuoti, kiek kartu pasikartojo zodziai ir pateikti tik tuos, kurie pasikartojo daugiau nei viena karta;
+- pateikti kiekvieno pasikartojancio zodzio eilutes tekste numerius;
+- surasti ivariu formu URL adresus.
+
+Zodziai skirstomi naudojant ICU Unicode zodziu skirstytuva, normalizuojami ir lyginami neatsizvelgiant i didziasias bei mazasias raides. Skyrybos zenklai nelaikomi zodzio dalimi. Pasikartojimo kiekis apima visus zodzio atvejus, o cross-reference eiluciu sarase ta pati eilute nurodoma tik viena karta.
+
+Analizei naudojamas tekstinis failas `tekstas.txt`.
+Tekstas paimtas is Vikipedijos straipsnio apie topologija: https://lt.wikipedia.org/wiki/Topologija
+
+### Kompiliavimas Windows aplinkoje
+
+Reikalingas C++11 palaikantis kompiliatorius, CMake ir ICU (siame projekte naudojamas ICU per vcpkg). Pakeiskite `<vcpkg_katalogas>` savo kompiuteryje esanciu vcpkg katalogo keliu. Tai turi buti katalogas, kuriame yra aplankas `scripts\buildsystems`.
+
+```powershell
+cmake -S . -B build-icu `
+  -DCMAKE_TOOLCHAIN_FILE="<vcpkg_katalogas>\scripts\buildsystems\vcpkg.cmake" `
+  -DVCPKG_TARGET_TRIPLET=x64-windows
+  ```
+
+  Programa paleiskite is projekto aplanko, kuriame yra analizuojamas teksto failas:
+
+  ```powershell
+  .\build-icu\Release\studentu_programa.exe
+  ```
+  Rezultatai sukuriami arba perrasomi programos darbiniame aplanke kaip trys atskiri tekstiniai failai:
+
+  * `pasikartojantys_zodziai.txt` (zodziu ir ju pasikartojimu skaiciaus lentele);
+
+  * `zodziu_eilutes.txt` (pasikartojanciu zodziu ir ju eiluciu numeriu lentele);
+
+  * `rasti_url.txt` (rastu URL adresu ir ju eiluciu numeriu lentele).
